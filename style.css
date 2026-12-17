@@ -5,7 +5,29 @@
   --line: #d9d5cb;
   --blurple: #4b45a8;
   --code-bg: #ebe7de;
+  --card: #fff;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --paper: #1c1b22;
+  --ink: #e9e6f0;
+  --muted: #9a96a8;
+  --line: #34323f;
+  --blurple: #9f99f0;
+  --code-bg: #2a2833;
+  --card: #24232c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1c1b22;
+    --ink: #e9e6f0;
+    --muted: #9a96a8;
+    --line: #34323f;
+    --blurple: #9f99f0;
+    --code-bg: #2a2833;
+    --card: #24232c;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -68,6 +90,19 @@ header nav a:hover,
 header nav a[aria-current] { color: var(--ink); }
 header nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
 
+.theme-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted);
+  font: inherit;
+}
+.theme-toggle:hover { color: var(--ink); }
+.theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: inline; }
+
 img.pixel { image-rendering: pixelated; }
 
 main { padding-top: 48px; padding-bottom: 56px; }
@@ -109,7 +144,7 @@ h3 { font-size: 1rem; margin: 20px 0 6px; }
   font-weight: 600;
 }
 .btn:hover { background: var(--ink); color: var(--paper); }
-.btn.main { background: var(--blurple); border-color: var(--blurple); color: #fff; }
+.btn.main { background: var(--blurple); border-color: var(--blurple); color: var(--paper); }
 .btn.main:hover { background: var(--ink); border-color: var(--ink); }
 
 .shot {
@@ -137,7 +172,7 @@ ul.facts .icon { flex: none; margin-top: 4px; color: var(--blurple); }
   border-radius: 4px;
   padding: 16px 20px;
   margin-bottom: 16px;
-  background: #fff;
+  background: var(--card);
 }
 .version header {
   border: 0;
@@ -152,7 +187,7 @@ ul.facts .icon { flex: none; margin-top: 4px; color: var(--blurple); }
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--paper);
   background: var(--blurple);
   padding: 1px 7px;
   border-radius: 3px;
